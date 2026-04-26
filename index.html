@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IND Store VIP</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0b0b0b;
+    color: white;
+}
+
+header {
+    background: black;
+    padding: 15px;
+    text-align: center;
+    font-size: 28px;
+    color: gold;
+}
+
+.container {
+    padding: 20px;
+}
+
+.section {
+    margin-bottom: 40px;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+}
+
+.card {
+    background: #1a1a1a;
+    border-radius: 15px;
+    width: 220px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 10px;
+}
+
+.price {
+    color: gold;
+}
+
+button {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add {
+    background: gold;
+}
+
+.buy {
+    background: green;
+    color: white;
+}
+
+.cart-box {
+    position: fixed;
+    right: 10px;
+    top: 10px;
+    background: #222;
+    padding: 15px;
+    border-radius: 10px;
+    width: 220px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.cart-box h3 {
+    margin-top: 0;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.remove {
+    background: red;
+    color: white;
+    border-radius: 5px;
+    padding: 2px 6px;
+    cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background: black;
+}
+</style>
+</head>
+
+<body>
+
+<header>🔥 IND STORE VIP 🔥</header>
+
+<div class="cart-box">
+<h3>🛒 السلة</h3>
+<div id="cartItems"></div>
+<p>المجموع: $<span id="total">0</span></p>
+<button onclick="sendOrder()" class="buy">إرسال الطلب</button>
+</div>
+
+<div class="container">
+
+<div class="section">
+<h2>💻 PC</h2>
+<div class="cards">
+
+<div class="card">
+<img src="https://via.placeholder.com/300x150" alt="IND">
+<div class="card-content">
+<h3>IND</h3>
+<p class="price">$5</p>
+<button class="add" onclick="add('IND',5)">إضافة</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/300x150" alt="TITAN">
+<div class="card-content">
+<h3>TITAN</h3>
+<p class="price">$7</p>
+<button class="add" onclick="add('TITAN',7)">إضافة</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="section">
+<h2>📱 Mobile</h2>
+<div class="cards">
+
+<div class="card">
+<img src="https://via.placeholder.com/300x150" alt="KING MOD">
+<div class="card-content">
+<h3>KING MOD</h3>
+<p class="price">$3</p>
+<button class="add" onclick="add('KING MOD',3)">إضافة</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/300x150" alt="ZOON">
+<div class="card-content">
+<h3>ZOON</h3>
+<p class="price">$2</p>
+<button class="add" onclick="add('ZOON',2)">إضافة</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://via.placeholder.com/300x150" alt="IOS STAR">
+<div class="card-content">
+<h3>IOS STAR</h3>
+<p class="price">$4</p>
+<button class="add" onclick="add('IOS STAR',4)">إضافة</button>
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<footer>
+📞 واتساب:<br>
+<a href="https://wa.me/584261644402" style="color:lightgreen;">
+اضغط هنا للتواصل
+</a>
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function add(name, price) {
+    cart.push({name, price});
+    total += price;
+    updateCart();
+}
+
+function remove(index){
+    total -= cart[index].price;
+    cart.splice(index,1);
+    updateCart();
+}
+
+function updateCart() {
+    let list = document.getElementById("cartItems");
+    list.innerHTML = "";
+
+    cart.forEach((item, index) => {
+        let div = document.createElement("div");
+        div.className = "cart-item";
+
+        div.innerHTML = `
+            ${item.name} - $${item.price}
+            <span class="remove" onclick="remove(${index})">X</span>
+        `;
+
+        list.appendChild(div);
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+function sendOrder() {
+    if(cart.length == 0){
+        alert("السلة فارغة");
+        return;
+    }
+
+    let msg = "طلب:\n";
+    cart.forEach(item => {
+        msg += item.name + " - $" + item.price + "\n";
+    });
+
+    msg += "المجموع: $" + total;
+
+    window.location.href = "https://wa.me/584261644402?text=" + encodeURIComponent(msg);
+}
+</script>
+
+</body>
+  </html>
